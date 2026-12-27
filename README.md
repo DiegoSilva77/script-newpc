@@ -52,6 +52,29 @@ curl -fsSL https://raw.githubusercontent.com/DiegoSilva77/script-newpc/main/pc-s
 Com o Python já instalado, também dá para baixar o arquivo e rodar direto:
 `python3 pc-setup.py` no Linux ou `py pc-setup.py` no Windows.
 
+## O que ele instala
+
+No menu você marca só o que quiser. Nem toda ferramenta existe para todos os sistemas: o menu
+mostra apenas as que têm instalação para o seu.
+
+| Categoria | Ferramentas |
+|---|---|
+| Apps | Discord, Spotify, VSCode, Brave, Microsoft Teams, KeePassXC |
+| Base e terminal | git, curl, vim, tmux, jq, JetBrainsMono Nerd Font, lsd, atuin, flameshot, OpenVPN |
+| Dev e cloud | Claude Code, GitHub CLI (gh), nvm + Node.js LTS, tfenv + Terraform, Docker, kubectl, helm, kind, AWS CLI |
+| 01 Coleta de informações | nmap, dig + whois |
+| 02 Análise de vulnerabilidades | trivy, lynis |
+| 03 Aplicações web | Burp Suite Community, ffuf, sqlmap |
+| 04 Ataques de senha | John the Ripper, hydra, SecLists |
+| 05 Engenharia reversa | Ghidra, x64dbg, gdb |
+| 06 Exploração | Metasploit Framework, Exploit-DB (searchsploit) |
+| 07 Sniffing e spoofing | Wireshark, tcpdump |
+| 08 Pós-exploração | netcat |
+| 09 Forense | binwalk, exiftool |
+
+Sempre que possível, os apps vêm do repositório oficial do fabricante (ex.: VSCode e Brave no
+Fedora e no Debian), então se atualizam junto com o resto do sistema.
+
 ## Como um arquivo só roda em Linux e Windows
 
 O `pc-setup.py` é um arquivo **poliglota**: ele é, ao mesmo tempo, um script bash, um script
