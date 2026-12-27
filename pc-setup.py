@@ -435,6 +435,36 @@ CATALOGO = r"""
   windows:
     winget: Microsoft.VisualStudioCode
 
+- id: brave
+  nome: Brave
+  categoria: Apps
+  descricao: Navegador focado em privacidade, com bloqueador de anúncios embutido
+  fedora:
+    passos:
+      - cmd: sudo rpm --import https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
+        explica: Importa a chave GPG do Brave. O dnf usa essa chave para verificar que os pacotes realmente vieram do Brave.
+      - cmd: sudo curl -fsSLo /etc/yum.repos.d/brave-browser.repo https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+        explica: Baixa o arquivo oficial do repositório do Brave direto para /etc/yum.repos.d/. Funciona tanto no dnf antigo quanto no dnf5.
+      - cmd: sudo dnf install -y brave-browser
+        explica: Instala o Brave a partir do repositório recém-adicionado.
+    verificar:
+      comando: brave-browser
+  debian:
+    passos:
+      - cmd: sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
+        explica: Baixa a chave GPG do Brave, já no formato binário que o apt usa para validar os pacotes.
+      - cmd: |-
+          printf 'Types: deb\nURIs: https://brave-browser-apt-release.s3.brave.com/\nSuites: stable\nComponents: main\nSigned-By: /usr/share/keyrings/brave-browser-archive-keyring.gpg\n' | sudo tee /etc/apt/sources.list.d/brave-browser-release.sources > /dev/null
+        explica: Cria o arquivo do repositório em /etc/apt/sources.list.d/. Signed-By diz qual chave valida este repositório.
+      - cmd: sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y brave-browser
+        explica: Atualiza a lista de pacotes (agora incluindo o repositório do Brave) e instala o navegador.
+    verificar:
+      comando: brave-browser
+  arch:
+    aur: brave-bin
+  windows:
+    winget: Brave.Brave
+
 - id: teams
   nome: Microsoft Teams
   categoria: Apps
